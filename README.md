@@ -13,7 +13,7 @@ Everything runs locally on **Jetson Orin Nano 8 GB**. A CUDA build of
 llama.cpp serves Nemotron. Kokoro generates speech, and Reachy moves its
 head and antennas as it tells the story.
 
-![Adventure map, player miniatures, Dungeon Master chat, and an animated twenty-sided die](docs/images/gameplay.png)
+![Two players take turns rolling the D20 as Reachy Mini narrates their adventure on Jetson Orin Nano](docs/images/reachy-mini-demo.gif)
 
 ## External materials
 
@@ -75,6 +75,8 @@ while leaving the robot daemon running.
    leaves you at the obstacle. Play passes to the next active hero.
 4. Win the final check to claim treasure, or escape empty-handed. Each hero
    starts with 3 HP and retreats at zero.
+
+![Adventure map, player miniatures, Dungeon Master chat, and an animated twenty-sided die](docs/images/gameplay.png)
 
 | Hero | Class ability |
 | --- | --- |

@@ -21,9 +21,10 @@ source release. Applicable license texts are in [LICENSE](LICENSE) and
 | Hermes frontend patch excerpts, `hermes/scripts/prepare-native-dashboard.py` and `prepare-dashboard-viewer.py` | [Hermes web sources](https://github.com/NousResearch/hermes-agent/tree/b3aa561faffd64f05436e429a6415d175e534ec9/web/src), `b3aa561faffd64f05436e429a6415d175e534ec9` | The adapters contain upstream JSX/TypeScript anchor excerpts and modify an isolated source copy. MIT, Copyright (c) 2025 Nous Research; [preserved MIT copyright and permission notice](LICENSES/MIT.txt). |
 | Generated protocol bindings, `missions/proto/supervisor_middleware_pb2.py` and `supervisor_middleware_pb2_grpc.py` | Generated from the schema above; embedded generator versions identify Protobuf Python 6.31.1 and gRPC 1.76.0 | Generated from the NVIDIA-owned Apache-2.0 schema above. Generator/runtime references: [Protobuf](https://github.com/protocolbuffers/protobuf/blob/v31.1/LICENSE) and [gRPC](https://github.com/grpc/grpc/blob/v1.76.0/LICENSE). Their runtime packages have separate terms; generator use alone does not relicense the generated schema bindings. See the regeneration command below. |
 | UI screenshot, `docs/images/gameplay.png` | This project's UI; `scripts/capture-ui.py` describes its offline preview and synthetic player names | No external image library is loaded by the UI. The map, miniatures, and die are implemented in the repository's JavaScript/SVG/CSS. The screenshot is an illustrative preview, not evidence of model or robot operation. Original artwork is project-created and covered by Apache-2.0. Ownership confirmation and the screenshot hash are retained in the private review evidence. |
+| Demo GIF, `docs/images/reachy-mini-demo.gif` | A 25-second excerpt from the project's Reachy Mini gameplay recording | NVIDIA-owned project media, licensed under Apache-2.0. |
 
 The UI uses locally available system fonts; the source tree contains no standalone
-font files. No model weights, robot recordings, Python wheels, Node modules, or
+font files. No model weights, robot motion recordings, Python wheels, Node modules, or
 container layers are committed. A built container is a separate distribution:
 it contains downloaded dependencies and compiled Hermes frontend assets.
 

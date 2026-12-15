@@ -13,6 +13,7 @@ path = [
   "THIRD-PARTY-NOTICES.md",
   "docs/gameplay-skills.md",
   "docs/images/gameplay.png",
+  "docs/images/reachy-mini-demo.gif",
   "docs/jetson-setup.md",
   "docs/openshell-session.md",
   "docs/openshell.md",

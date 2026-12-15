@@ -2,7 +2,7 @@
 
 The source tree contains the game, robot integration, Hermes skills,
 OpenShell configuration, simulated missions, tests, documentation and
-one gameplay screenshot. Models, voices, gesture recordings, compiled
+a gameplay screenshot and a demo GIF. Models, voices, gesture recordings, compiled
 dashboard assets, installed environments and container images are separate
 downloads or builds.
 
@@ -11,7 +11,7 @@ downloads or builds.
 1. Record the version and full commit. Review the [contribution requirements](../CONTRIBUTING.md#maintainer-review),
    [source licensing](source-licensing.md), [NOTICE](../NOTICE) and
    [third-party notices](../THIRD-PARTY-NOTICES.md). Verify imported code,
-   generated bindings, artwork and the screenshot against their sources.
+   generated bindings, artwork, the screenshot and the demo GIF against their sources.
 2. Run the [development checks](../CONTRIBUTING.md#development-and-checks)
    from a clean checkout. Record skipped tests and hardware checks separately.
 3. Run `python3.12 scripts/check-release.py` and the
