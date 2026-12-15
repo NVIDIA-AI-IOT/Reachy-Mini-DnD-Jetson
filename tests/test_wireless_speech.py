@@ -18,6 +18,7 @@ import numpy as np
 from speech import audio
 from speech.connection import ReachyConnection, ReachyConnectionError
 from speech.wireless import play_wireless, wav_bytes
+from tests.test_speech_reliability import fake_tts, single_reply_commands
 
 
 class Clock:
@@ -228,19 +229,14 @@ class WirelessWorkerTests(_WirelessOutputTestCase):
 
     def test_audio_only_worker_validates_target_then_uses_remote_playback_without_motor_client(self):
         from speech.scripts import worker
-        commands = worker.Commands()
-        commands.accept({'cmd': 'cancel', 'session_id': 'game'})
-        commands.accept({'cmd': 'say', 'session_id': 'game', 'text': 'Welcome.'})
+        commands = single_reply_commands()
         def played(*args, **kwargs):
-            self.assertIsNone(args[2])  # robot
-            self.assertIsNone(args[5])  # motion
-            self.assertEqual(kwargs['connection'].host, 'robot.local')
             commands.stopping = True
         with patch.dict('os.environ', {'DND_REACHY_MODE': 'wireless', 'DND_REACHY_HOST': 'robot.local'}), \
              patch('sys.argv', ['worker', '--no-motion']), \
              patch.object(worker, 'Commands', return_value=commands), \
              patch.object(worker.threading, 'Thread'), patch.object(worker.signal, 'signal'), \
-             patch.object(worker, 'load_tts', return_value=(SimpleNamespace(voices=['bm_george']), 'CPUExecutionProvider')), \
+             patch.object(worker, 'load_tts', return_value=fake_tts()), \
              patch.object(worker, 'synthesize', return_value=(np.zeros(2400), 24000)), \
              patch.object(worker, 'connect_robot') as connect, patch.object(worker, 'play') as usb, \
              patch('speech.wireless_control.check_sdk', return_value='1.11.0'), \
@@ -250,6 +246,9 @@ class WirelessWorkerTests(_WirelessOutputTestCase):
         connect.assert_not_called()
         usb.assert_not_called()
         play.assert_called_once()
+        self.assertIsNone(play.call_args.args[2])  # robot
+        self.assertIsNone(play.call_args.args[5])  # motion
+        self.assertEqual(play.call_args.kwargs['connection'].host, 'robot.local')
         self.assertEqual([c.args for c in request.call_args_list], [
             ('GET', '/api/daemon/status'), ('GET', '/api/media/status'), ('GET', '/api/update/install-source')])
 
@@ -290,7 +289,7 @@ class WirelessWorkerTests(_WirelessOutputTestCase):
                     patch.object(worker, 'Commands', return_value=commands), \
                     patch.object(worker.threading, 'Thread'), patch.object(worker.signal, 'signal'), \
                     patch.object(worker, 'selection_id', return_value='reachy'), \
-                    patch.object(worker, 'load_tts', return_value=(SimpleNamespace(voices=['bm_george']), 'CPUExecutionProvider')) as tts, \
+                    patch.object(worker, 'load_tts', return_value=fake_tts()) as tts, \
                     patch.object(worker, 'connect_robot') as robot, \
                     patch.object(worker, 'event'), \
                     patch('speech.wireless_control.check_sdk', return_value=sdk_version), \

@@ -97,8 +97,9 @@ class SkillTests(unittest.TestCase):
             folder = root / 'dnd-narration'
             folder.mkdir()
             original = game_skills.read_skill('dnd-narration')
-            for raw in (original.replace('---\n#', 'required_environment_variables: KEY\n---\n#', 1),
+            for raw in (original.replace('\n---\n', '\nrequired_environment_variables: KEY\n---\n', 1),
                         original + '\n!`touch /tmp/wrong`\n', original + '{{ command }}'):
+                self.assertNotEqual(raw, original)
                 (folder / 'SKILL.md').write_text(raw)
                 with patch.object(game_skills, 'SKILLS_ROOT', root), self.assertRaises(ValueError):
                     game_skills.read_skill('dnd-narration')

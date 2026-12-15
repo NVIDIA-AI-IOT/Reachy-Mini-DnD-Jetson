@@ -201,6 +201,13 @@ class ModelLauncherTests(unittest.TestCase):
         self.assertIn('--setenv=DND_MODEL_MMAP=on', model)
 
 
+def synthesis_report():
+    return {'version': '1.24.0',
+            'providers': ['CUDAExecutionProvider', 'CPUExecutionProvider'],
+            'distributions': {'onnxruntime': None, 'onnxruntime-gpu': '1.24.0',
+                              'kokoro-onnx': None, 'phonemizer-fork': None, 'espeakng-loader': None}}
+
+
 class SetupTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -222,7 +229,7 @@ class SetupTests(unittest.TestCase):
                  'hermes/skills/dnd-conversation/SKILL.md', 'hermes/skills/dnd-action-rules/SKILL.md',
                  'hermes/skills/dnd-narration/SKILL.md', 'hermes/skills/reachy-capabilities/SKILL.md',
                  'nemotron.gguf', 'llama-server', 'hermes/run_agent.py', 'hermes/agent/agent_init.py',
-                 'hermes/venv/bin/python', 'reachy/.venv/bin/python',
+                 'hermes/venv/bin/python', '.venv-speech/bin/python', '.venv-speech-phonemizer/bin/python',
                  'reachy/voices/kokoro-v1.0.onnx', 'reachy/voices/voices-v1.0.bin')
         for filename in files:
             path = self.root / filename
@@ -233,13 +240,15 @@ class SetupTests(unittest.TestCase):
 
     def fake_command(self, args, **kwargs):
         self.calls.append(args)
+        if args[1:] == ['-I', str(setup.ROOT / 'speech/scripts/phonemize.py'), '--check']:
+            return True, json.dumps({'event': 'ready', 'audit': {
+                'role': 'phonemizer', 'modules': ['phonemizer', 'espeakng_loader'],
+                'libraries': ['/fixture/libespeak-ng.so'], 'forbidden_modules': [], 'forbidden_libraries': []}})
         if '-c' in args:
             if args[2] == setup.WIRELESS_SDK_PROBE:
                 return True, json.dumps({'version': '1.11.0', 'ws_client': True, 'missing': [], 'native_bindings': True})
             if args[2] == setup.TTS_RUNTIME_PROBE:
-                return True, json.dumps({'version': '1.24.0',
-                    'providers': ['CUDAExecutionProvider', 'CPUExecutionProvider'],
-                    'distributions': {'onnxruntime': None, 'onnxruntime-gpu': '1.24.0', 'kokoro-onnx': '0.5.0'}})
+                return True, json.dumps(synthesis_report())
             return True, json.dumps({'version': [3, 12, 3], 'missing': []})
         if args[:4] == ['pactl', 'list', 'short', 'sinks']:
             return True, '1 alsa_output.usb_Reachy_Mini_Audio_1 module RUNNING'
@@ -274,12 +283,17 @@ class SetupTests(unittest.TestCase):
         report = self.report('chat')
         self.assertFalse(any(check['name'].startswith('TTS') for check in report))
         self.assertFalse(any(setup.TTS_RUNTIME_PROBE in args for args in self.calls))
+        self.assertFalse(any('--check' in args for args in self.calls))
 
     def test_robot_mode_uses_the_configured_speech_interpreter_and_explains_limits(self):
         self.env['DND_SPEECH_PYTHON'] = '/configured/speech/bin/python'
+        self.env['DND_PHONEMIZER_PYTHON'] = '/configured/cpu/bin/python'
         report = self.report()
         probe = next(args for args in self.calls if setup.TTS_RUNTIME_PROBE in args)
         self.assertEqual(probe[0], '/configured/speech/bin/python')
+        self.assertIn(['/configured/cpu/bin/python', '-I', str(setup.ROOT / 'speech/scripts/phonemize.py'),
+                       '--check'], self.calls)
+        self.assertEqual(next(c['status'] for c in report if c['name'] == 'CPU phonemizer'), 'PASS')
         runtime = next(check for check in report if check['name'] == 'TTS runtime')
         self.assertEqual(runtime['status'], 'PASS')
         limits = next(check for check in report if check['name'] == 'Inference limits')
@@ -301,7 +315,10 @@ class SetupTests(unittest.TestCase):
 
     def test_checker_never_emits_model_audio_motion_or_service_mutations(self):
         self.report()
-        allowed = {('systemctl', '--user', 'list-units', '--no-pager', '--plain', '--no-legend'), ('pactl', 'list', 'short', 'sinks')}
+        allowed = {('systemctl', '--user', 'list-units', '--no-pager', '--plain', '--no-legend'),
+                   ('pactl', 'list', 'short', 'sinks'),
+                   (str(self.root / '.venv-speech-phonemizer/bin/python'), '-I',
+                    str(setup.ROOT / 'speech/scripts/phonemize.py'), '--check')}
         for args in self.calls:
             if '-c' in args:
                 self.assertTrue('find_spec' in args[2] or args[2] == setup.TTS_RUNTIME_PROBE)
@@ -536,9 +553,7 @@ class WirelessSDKTests(unittest.TestCase):
 
 class TTSRuntimeTests(unittest.TestCase):
     def setUp(self):
-        self.payload = {'version': '1.24.0',
-                        'providers': ['CUDAExecutionProvider', 'CPUExecutionProvider'],
-                        'distributions': {'onnxruntime': None, 'onnxruntime-gpu': '1.24.0', 'kokoro-onnx': '0.5.0'}}
+        self.payload = synthesis_report()
 
     def probe(self, provider='cuda', payload=None):
         with patch.object(setup, 'command', return_value=(True, json.dumps(self.payload if payload is None else payload))):
@@ -547,7 +562,7 @@ class TTSRuntimeTests(unittest.TestCase):
     def test_cuda_runtime_reports_versions_and_providers(self):
         okay, detail = self.probe()
         self.assertTrue(okay)
-        for expected in ('ONNX Runtime 1.24.0', 'Kokoro ONNX 0.5.0', 'CUDAExecutionProvider'):
+        for expected in ('ONNX Runtime 1.24.0', 'direct Kokoro adapter', 'CUDAExecutionProvider'):
             self.assertIn(expected, detail)
 
     def test_cpu_runtime_requires_explicit_cpu_setting(self):
@@ -577,11 +592,14 @@ class TTSRuntimeTests(unittest.TestCase):
         self.assertIn('Both onnxruntime and onnxruntime-gpu', detail)
         self.assertIn('could not be imported', detail)
 
-    def test_missing_kokoro_distribution_fails(self):
-        self.payload['distributions']['kokoro-onnx'] = None
-        okay, detail = self.probe()
-        self.assertFalse(okay)
-        self.assertIn('kokoro-onnx distribution is missing', detail)
+    def test_pronunciation_packages_are_rejected_in_synthesis_environment(self):
+        for name in ('kokoro-onnx', 'phonemizer-fork', 'espeakng-loader'):
+            with self.subTest(package=name):
+                payload = synthesis_report()
+                payload['distributions'][name] = '1.0'
+                okay, detail = self.probe(payload=payload)
+                self.assertFalse(okay)
+                self.assertIn(name, detail)
 
     def test_native_runtime_import_failure_is_readable(self):
         del self.payload['providers']
@@ -625,7 +643,9 @@ class TTSRuntimeTests(unittest.TestCase):
                 '    return ["CUDAExecutionProvider", "CPUExecutionProvider"]\n'
                 'def InferenceSession(*args, **kwargs):\n'
                 '    raise AssertionError("preflight must not create a session")\n')
-            for package, version in (('onnxruntime-gpu', '1.24.0'), ('kokoro-onnx', '0.5.0')):
+            for package, version in self.payload['distributions'].items():
+                if version is None:
+                    continue
                 distribution = root / (package.replace('-', '_') + '-' + version + '.dist-info')
                 distribution.mkdir()
                 (distribution / 'METADATA').write_text(f'Metadata-Version: 2.1\nName: {package}\nVersion: {version}\n')

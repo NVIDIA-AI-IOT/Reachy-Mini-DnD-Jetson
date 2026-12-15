@@ -15,6 +15,7 @@ import numpy as np
 from speech.connection import ReachyConnection
 from speech.output import OutputError
 from speech.scripts import worker
+from tests.test_speech_reliability import fake_tts, single_reply_commands
 
 
 USB_SINK = 'alsa_output.usb-Demo_Speaker-00.analog-stereo'
@@ -143,9 +144,7 @@ class OutputRoutingTests(unittest.TestCase):
 
 class OutputStartupTests(unittest.TestCase):
     def run_external_startup(self, unavailable=False):
-        commands = worker.Commands()
-        commands.accept({'cmd': 'cancel', 'session_id': 'game'})
-        commands.accept({'cmd': 'say', 'session_id': 'game', 'text': 'Welcome.'})
+        commands = single_reply_commands()
         def resolve_output():
             if unavailable:
                 commands.stopping = True
@@ -166,7 +165,7 @@ class OutputStartupTests(unittest.TestCase):
             events = stack.enter_context(patch.object(worker, 'event'))
             stack.enter_context(patch.object(worker, 'selection_id', return_value=USB_OUTPUT['id']))
             stack.enter_context(patch.object(worker, 'selected_output', side_effect=resolve_output))
-            tts = stack.enter_context(patch.object(worker, 'load_tts', return_value=(SimpleNamespace(voices=['bm_george']), 'CPUExecutionProvider')))
+            tts = stack.enter_context(patch.object(worker, 'load_tts', return_value=fake_tts()))
             stack.enter_context(patch.object(worker, 'synthesize', return_value=(np.zeros(2400), 24000)))
             connect = stack.enter_context(patch.object(worker, 'connect_robot'))
             play = stack.enter_context(patch.object(worker, 'play', side_effect=lambda *a, **kw: setattr(commands, 'stopping', True)))
@@ -199,7 +198,7 @@ class OutputStartupTests(unittest.TestCase):
                     patch.object(worker.signal, 'signal'), patch.object(worker, 'event'), \
                     patch.object(worker, 'selection_id') as stored, patch.object(worker, 'selected_output') as selected, \
                     patch.object(worker, 'connect_robot') as connect, \
-                    patch.object(worker, 'load_tts', return_value=(SimpleNamespace(voices=['bm_george']), 'CPUExecutionProvider')), \
+                    patch.object(worker, 'load_tts', return_value=fake_tts()), \
                     patch.object(worker, 'synthesize', return_value=(np.zeros(2400), 24000)):
                 worker.main()
             self.assertTrue(Path(sample).is_file())

@@ -60,7 +60,7 @@ constraints; they are not a claim about every installation.
 | [PyGObject](https://github.com/GNOME/pygobject/blob/3.46.0/COPYING) | Wireless `3.46.0` | LGPL-2.1-or-later in the exact source archive headers; [license/source evidence](#speech-components-and-distribution) is preserved. Native GLib/GObject/GStreamer dependencies need their own records for the selected distribution. |
 | [gRPC Python](https://github.com/grpc/grpc/blob/v1.76.0/LICENSE) | `grpcio==1.76.0` | Apache-2.0; mission middleware host environment. |
 | [Protobuf Python](https://github.com/protocolbuffers/protobuf/blob/v33.5/LICENSE) | `protobuf==6.33.5` | BSD-3-Clause; mission middleware runtime. Generated bindings identify an older, compatible generator as described above. |
-| [PyYAML](https://github.com/yaml/pyyaml), [websockets](https://github.com/python-websockets/websockets) | Imported through the selected Hermes/robot environments; not independently pinned here | MIT and BSD-3-Clause respectively. Capture their resolved versions along with the supplying environment. |
+| [PyYAML](https://github.com/yaml/pyyaml), [websockets](https://github.com/python-websockets/websockets) | Tests pin PyYAML `6.0.3`. Runtime versions come from the selected Hermes/robot environments. | MIT and BSD-3-Clause respectively. Capture their resolved versions along with the supplying environment. |
 
 ## Speech components and distribution
 
