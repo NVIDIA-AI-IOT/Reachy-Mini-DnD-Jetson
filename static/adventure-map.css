@@ -1,0 +1,199 @@
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+.adventure-map {
+  --map-stone: #819885;
+  --map-brass: #d8b57b;
+  --map-progress: 0%;
+  --map-count: 5;
+  --map-edge: 10%;
+  position: relative;
+  height: 164px;
+  min-height: 164px;
+  flex-shrink: 0;
+  margin: 8px 40px 0;
+  isolation: isolate;
+  order: 0;
+}
+.adventure-map .map-celebration-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+.adventure-map .map-locations { display: grid; grid-template-columns: repeat(var(--map-count), minmax(0, 1fr)); height: 100%; position: relative; z-index: 1; }
+.adventure-map .map-location { min-width: 0; position: relative; display: flex; align-items: center; flex-direction: column; }
+.adventure-map .map-location > svg { width: 160px; max-width: 100%; height: 100px; margin-top: 5px; overflow: visible; opacity: .72;  }
+.adventure-map .map-location.is-current > svg, .adventure-map .map-location[data-result="success"] > svg { opacity: 1; }
+.adventure-map .map-location-label { position: absolute; bottom: 6px; font-size: 13px; line-height: 18px; color: var(--muted, #b0bcac); white-space: nowrap; }
+.adventure-map .map-location.is-current .map-location-label { color: var(--ink, #f0ecdf); }
+.adventure-map .map-road { position: absolute; left: var(--map-edge); right: var(--map-edge); top: 118px; height: 3px; background: repeating-linear-gradient(90deg, #70856880 0 3px, transparent 3px 10px); }
+.adventure-map .map-road > span { display: block; width: var(--map-progress); height: 100%; background: repeating-linear-gradient(90deg, var(--map-brass) 0 3px, transparent 3px 10px); opacity: .7; }
+.adventure-map .map-ground { fill: none; stroke: #657b5d; stroke-width: 1.5; stroke-linecap: round; }
+.adventure-map .map-stone { fill: #25382d; stroke: var(--map-stone); stroke-width: 1.7; stroke-linejoin: round; }
+.adventure-map .map-mortar { fill: none; stroke: #556e5b; stroke-width: 1; }
+.adventure-map .map-doorway { fill: #0a160f; }
+.adventure-map .map-door { fill: #7a6947; stroke: #b4a06e; stroke-width: 1.5; }
+.adventure-map .map-iron { fill: none; stroke: #423d2c; stroke-width: 2; }
+.adventure-map .map-gate-left, .adventure-map .map-gate-right { transform-box: fill-box; }
+.adventure-map .map-gate-left { transform-origin: left center; }
+.adventure-map .map-gate-right { transform-origin: right center; }
+.adventure-map [data-site="gate"][data-crossed="true"] .map-gate-left, .adventure-map [data-site="gate"][data-crossed="true"] .map-gate-right { transform: scaleX(.18); }
+.adventure-map .map-gate-rune { fill: none; stroke: #bdd29c; stroke-width: 1.4; }
+.adventure-map .map-vine { fill: none; stroke: #708957; stroke-width: 2; stroke-linecap: round; }
+.adventure-map .map-courtyard-path { fill: none; stroke: #708957; stroke-width: 1.5; opacity: .25; }
+.adventure-map .map-armor { transform-box: fill-box; transform-origin: center bottom; }
+.adventure-map .map-armor-metal { fill: #80998b; stroke: #bdc9b8; stroke-width: 1.3; stroke-linejoin: round; }
+.adventure-map .map-armor-visor { fill: none; stroke: #344b3d; stroke-width: 1.7; }
+.adventure-map .map-armor-iron { fill: none; stroke: #80998b; stroke-width: 5; stroke-linecap: round; }
+.adventure-map .map-armor-shield { fill: #435e56; stroke: #d8b57b; stroke-width: 1.5; }
+.adventure-map .map-armor-crest { fill: none; stroke: #d8b57b; stroke-width: 1.3; }
+.adventure-map .map-armor-blade { fill: #d3d8ce; stroke: #8caa98; stroke-width: 1; }
+.adventure-map .map-armor-hilt { fill: none; stroke: #d8b57b; stroke-width: 2.5; stroke-linecap: round; }
+.adventure-map .map-armor-weapon { transform-origin: 75px 54px; }
+.adventure-map [data-site="courtyard"][data-result="success"] .map-armor { transform: translateX(-13px); }
+.adventure-map [data-site="courtyard"][data-result="success"] .map-armor-weapon { transform: rotate(60deg); }
+.adventure-map [data-site="courtyard"][data-result="success"] .map-courtyard-path { opacity: 1; }
+.adventure-map .map-rune-slab { fill: #354d43; stroke: #8caa98; stroke-width: 1.5; }
+.adventure-map .map-rune-groove { fill: none; stroke: #617c65; stroke-width: 1.4; }
+.adventure-map .map-rune-door { transform-box: fill-box; transform-origin: left center; }
+.adventure-map .map-rune-ring { transform-origin: 80px 51px; }
+.adventure-map .map-rune-tile { fill: #263b30; stroke: #819885; stroke-width: 1.2; }
+.adventure-map .map-rune-writing, .adventure-map .map-rune-seal { fill: none; stroke: #a3b798; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.adventure-map .map-rune-path { fill: none; stroke: #d8b57b; stroke-width: 1.5; opacity: 0; }
+.adventure-map [data-site="runes"][data-crossed="true"] .map-rune-door { transform: scaleX(.12); }
+.adventure-map [data-site="runes"][data-result="success"] .map-rune-ring { transform: rotate(72deg); }
+.adventure-map [data-site="runes"][data-result="success"] .map-rune-writing { stroke: #e2edc6; filter: drop-shadow(0 0 3px #bdd29c); }
+.adventure-map [data-site="runes"][data-result="success"] .map-rune-path { opacity: 1; }
+.adventure-map.map-in-motion .map-armor, .adventure-map.map-in-motion .map-armor-weapon, .adventure-map.map-in-motion .map-rune-door, .adventure-map.map-in-motion .map-rune-ring { transition: transform .55s ease-out; }
+.adventure-map.map-in-motion .map-courtyard-path, .adventure-map.map-in-motion .map-rune-path { transition: opacity .5s ease-out; }
+.adventure-map .map-chasm { fill: #08150e; stroke: #30493a; stroke-width: 1; }
+.adventure-map .map-bridge-rope { fill: none; stroke: #ac9871; stroke-width: 2; stroke-linecap: round; }
+.adventure-map .map-bridge-post { fill: none; stroke: #8f7f5c; stroke-width: 2.5; }
+.adventure-map .map-plank, .adventure-map .map-loose-plank { fill: #6b6245; stroke: #ae9b6e; stroke-width: 1.3; stroke-linejoin: round; }
+.adventure-map .map-bridge-lights { fill: #daeac3; opacity: 0; }
+.adventure-map [data-site="bridge"][data-result="success"] .map-bridge-lights { opacity: 1; }
+.adventure-map .map-room { fill: none; stroke: #526b58; stroke-width: 1.5; stroke-linejoin: round; }
+.adventure-map .map-goblin { transform-box: fill-box; transform-origin: center bottom; }
+.adventure-map .map-goblin-loot { transform-box: fill-box; transform-origin: center; }
+.adventure-map[data-treasure="open"] .map-goblin-loot { transform: translate(6px, 5px) rotate(26deg); }
+.adventure-map .map-chest-body { fill: #725334; stroke: #d8b57b; stroke-width: 1.5; stroke-linejoin: round; }
+.adventure-map .map-chest-bands { fill: none; stroke: #d8b57b; stroke-width: 2.2; }
+.adventure-map .map-chest-lid { transform-box: fill-box; transform-origin: center top; }
+.adventure-map .map-chest-gold { fill: #f0d684; stroke: #d8b57b; stroke-width: 1; opacity: 0; }
+.adventure-map .map-gold-sparks { fill: #efd890; opacity: 0; }
+.adventure-map[data-treasure="open"] .map-chest-lid { transform: translateY(-7px) rotate(-16deg); }
+.adventure-map[data-treasure="open"] .map-chest-gold { opacity: 1; }
+.adventure-map[data-treasure="open"] .map-gold-sparks { opacity: .72; }
+.adventure-map[data-treasure="open"] .map-goblin { transform: translateX(-15px) rotate(-12deg); opacity: .3; }
+.adventure-map[data-treasure="open"] .map-goblin-sword { opacity: 0; }
+.adventure-map.map-terminal-celebration .map-gold-sparks { animation: map-sparkle 1s ease-out both; }
+.adventure-map .map-party {
+  --map-mini-width: 36px;
+  --map-mini-height: 42px;
+  --map-party-gap: 42px;
+  --map-party-width: calc(var(--map-mini-width) + (var(--map-party-count, 1) - 1) * var(--map-party-gap));
+  width: 100%;
+  height: var(--map-mini-height);
+  position: absolute;
+  top: 89px;
+  left: 0;
+  z-index: 2;
+}
+.adventure-map .map-mini {
+  --player-color: #d8b57b;
+  width: var(--map-mini-width);
+  height: var(--map-mini-height);
+  position: absolute;
+  top: 0;
+  --map-position: 10%;
+  left: calc(clamp(calc(var(--map-party-width) / 2 + 2px), var(--map-position), calc(100% - var(--map-party-width) / 2 - 2px)) - var(--map-party-width) / 2 + var(--map-slot) * var(--map-party-gap));
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  overflow: visible;
+  touch-action: manipulation;
+}
+.adventure-map .map-mini[data-player-number="2"] { --player-color: #83c3bd; }
+.adventure-map .map-mini[data-player-number="3"] { --player-color: #c8abd9; }
+.adventure-map .map-mini:disabled { opacity: 1; }
+.adventure-map .map-mini:focus-visible { outline: 2px solid var(--player-color); outline-offset: 2px; }
+.adventure-map .map-mini[data-active="true"] { z-index: 1; }
+.adventure-map .map-player-badge {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 24px;
+  padding: 0 3px;
+  border: 1px solid var(--player-color);
+  border-radius: 5px;
+  background: #17271d;
+  color: var(--player-color);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 13px;
+  text-align: center;
+  white-space: nowrap;
+}
+.adventure-map .map-mini[data-active="true"] .map-player-badge { background: var(--player-color); color: #132319; }
+.adventure-map .map-mini[data-active="true"] .mini-base { stroke: #fff1bc; stroke-width: 2.5; }
+.adventure-map .map-mini:not(:disabled):hover .map-figure { filter: drop-shadow(0 0 3px var(--player-color)); }
+.adventure-map.map-in-motion .map-gate-left, .adventure-map.map-in-motion .map-gate-right, .adventure-map.map-in-motion .map-chest-lid { transition: transform .5s ease-out; }
+.adventure-map.map-in-motion .map-goblin-loot { transition: transform .5s cubic-bezier(.5, 0, .85, 1); }
+.adventure-map.map-in-motion .map-goblin { transition: transform .65s ease, opacity .65s ease; }
+.adventure-map.map-in-motion .map-bridge-lights, .adventure-map.map-in-motion .map-chest-gold { transition: opacity .5s; }
+.adventure-map.map-in-motion .map-road > span { transition: width .58s ease-in-out; }
+.adventure-map.map-in-motion .map-mini { transition: left .58s cubic-bezier(.4, 0, .2, 1), transform .58s ease, opacity .58s ease; }
+.adventure-map .map-mini-reaction { display: block; position: relative; width: 100%; height: 100%; }
+.adventure-map .map-figure { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 1px #07110dc9); }
+.adventure-map .mini-base { fill: #233a2b; stroke: var(--player-color); stroke-width: 1.8; }
+.adventure-map .map-hp-loss { position: absolute; top: -13px; left: 50%; min-width: 60px; transform: translateX(-50%); text-align: center; color: var(--danger, #edb098); font-size: 14px; font-weight: 600; white-space: nowrap; opacity: 0; }
+.adventure-map .map-impact { position: absolute; width: 28px; height: 28px; left: 4px; top: 5px; border: 2px solid var(--danger, #edb098); border-radius: 50%; opacity: 0; }
+.adventure-map.map-in-motion .map-mini[data-reacting="setback"] .map-mini-reaction { animation: map-impact-shake .45s ease-out; }
+.adventure-map.map-in-motion .map-mini[data-reacting="setback"] .map-hp-loss { animation: map-hp-float .62s ease-out both; }
+.adventure-map.map-in-motion .map-mini[data-reacting="setback"] .map-impact { animation: map-impact-ring .52s ease-out both; }
+.adventure-map.map-in-motion .map-mini[data-reacting="success"] .map-mini-reaction { animation: map-mini-success .5s ease-out; }
+.adventure-map .map-location.map-reaction[data-result="success"] > svg { animation: map-landmark-answer .6s ease-out; }
+@keyframes map-impact-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px) rotate(-5deg); } 45% { transform: translateX(4px) rotate(4deg); } 70% { transform: translateX(-2px); } }
+@keyframes map-impact-ring { 0% { opacity: .8; transform: scale(.55); } 100% { opacity: 0; transform: scale(1.35); } }
+@keyframes map-hp-float { 0% { opacity: 0; translate: 0 8px; } 18%, 65% { opacity: 1; } 100% { opacity: 0; translate: 0 -9px; } }
+@keyframes map-mini-success { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-5px); } }
+@keyframes map-landmark-answer { 0%, 100% { filter: brightness(1); } 45% { filter: brightness(1.4); } }
+@keyframes map-sparkle { 0% { opacity: 0; transform: translateY(10px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
+@media (min-width: 1200px) { .adventure-map { margin-inline: 48px; } }
+@media (max-width: 1000px) and (min-width: 801px) { .adventure-map { margin-inline: 24px; } }
+@media (max-width: 800px) {
+  .adventure-map { height: 132px; min-height: 132px; margin: 6px 24px 0; }
+  .adventure-map .map-location > svg { width: 120px; height: 75px; margin-top: 2px; }
+  .adventure-map .map-location-label { bottom: 1px; width: 100%; min-height: 32px; padding: 0 2px; text-align: center; font-size: 12px; line-height: 16px; white-space: normal; }
+  .adventure-map .map-road { top: 88px; }
+  .adventure-map .map-party { top: 62px; --map-mini-width: 32px; --map-mini-height: 37px; --map-party-gap: 38px; }
+  .adventure-map .map-hp-loss { font-size: 12px; top: -10px; }
+  .adventure-map .map-impact { width: 26px; height: 26px; left: 3px; top: 4px; }
+}
+@media (max-width: 500px) {
+  .adventure-map { height: 124px; min-height: 124px; margin-inline: 16px; }
+  .adventure-map .map-location > svg { width: 94px; height: 66px; margin-top: 0; }
+  .adventure-map .map-road { top: 80px; }
+  .adventure-map .map-party { top: 56px; --map-mini-width: 28px; --map-mini-height: 32px; --map-party-gap: 34px; }
+  .adventure-map .map-player-badge { bottom: -1px; min-width: 21px; padding-inline: 2px; font-size: 9px; line-height: 11px; }
+  .adventure-map .map-impact { width: 22px; height: 22px; left: 3px; top: 4px; }
+}
+@media (max-width: 360px) {
+  .adventure-map { margin-inline: 12px; }
+  .adventure-map .map-location-label { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adventure-map *, .adventure-map *::before, .adventure-map *::after { animation: none !important; transition: none !important; }
+}
+
+/* Group only heroes sharing a location; each token keeps its own path position. */
+.adventure-map { --map-row-height: 43px; height: calc(164px + var(--map-extra-rows, 0) * var(--map-row-height)); min-height: calc(164px + var(--map-extra-rows, 0) * var(--map-row-height)); }
+.adventure-map .map-mini { top: calc(var(--map-row, 0) * var(--map-row-height)); left: calc(var(--map-position) + var(--map-column, 0) * var(--map-party-gap) - var(--map-mini-width) / 2); }
+.adventure-map .map-mini[data-player-number="4"] { --player-color: #e7a18a; }
+.adventure-map .map-mini[data-player-number="5"] { --player-color: #93b9ec; }
+.adventure-map .map-mini[data-status="retreat"] .map-figure { opacity: .45; transform: rotate(-8deg); }
+.adventure-map .map-mini[data-status="escape"] .map-figure { opacity: .55; transform: scaleX(-1); }
+.adventure-map .map-mini[data-status="victory"] .map-player-badge { border-color: #f0d684; color: #f0d684; }
+@media (max-width: 800px) { .adventure-map { --map-row-height: 38px; height: calc(132px + var(--map-extra-rows, 0) * var(--map-row-height)); min-height: calc(132px + var(--map-extra-rows, 0) * var(--map-row-height)); } .adventure-map .map-party { --map-party-gap: 30px; --map-mini-width: 27px; --map-mini-height: 32px; } }
+@media (max-width: 500px) { .adventure-map { --map-row-height: 34px; height: calc(124px + var(--map-extra-rows, 0) * var(--map-row-height)); min-height: calc(124px + var(--map-extra-rows, 0) * var(--map-row-height)); } .adventure-map .map-party { --map-party-gap: 25px; --map-mini-width: 23px; --map-mini-height: 28px; } }

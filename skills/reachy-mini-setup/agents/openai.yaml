@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+interface:
+  display_name: "Reachy-Mini-DnD-Jetson Setup"
+  short_description: "Set up and check Reachy-Mini-DnD-Jetson"
+  default_prompt: "Use $reachy-mini-setup to prepare this Jetson for Reachy-Mini-DnD-Jetson and verify the model, speech, and robot connection."

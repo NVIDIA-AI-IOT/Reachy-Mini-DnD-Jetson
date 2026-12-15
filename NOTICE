@@ -1,0 +1,40 @@
+Reachy-Mini-DnD-Jetson
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This product includes software developed by NVIDIA Corporation.
+
+The original project source is provided under the Apache License, Version 2.0.
+Third-party source, generated bindings, assets, dependencies, and model files
+remain subject to their respective terms. See THIRD-PARTY-NOTICES.md and the
+license texts under LICENSES/. Detailed review records are kept separately
+from the source repository.
+
+The movement controller in speech/tracking_motion.py is adapted from:
+Reachy Mini Jetson Assistant
+Copyright (c) 2023-2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Source: https://github.com/NVIDIA-AI-IOT/reachy-mini-jetson-assistant/blob/2483880695d5c05f336a6126590a757082b1ef9a/app/movement_manager.py
+The shared Apache-2.0 license is provided in LICENSE.
+
+The supervisor protocol and its generated Python bindings originate from:
+NVIDIA OpenShell
+Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Source: https://github.com/NVIDIA/OpenShell/blob/v0.0.116/proto/supervisor_middleware.proto
+The shared Apache-2.0 license is provided in LICENSE.
+
+The Hermes dashboard adapters contain excerpts from Hermes Agent:
+Copyright (c) 2025 Nous Research.
+The original MIT copyright and permission notice is provided in LICENSES/MIT.txt.
+
+The Kokoro inference adapter and vocabulary are adapted from kokoro-onnx 0.5.0:
+Copyright (c) 2025 github.com/thewh1teagle
+Source: https://pypi.org/project/kokoro-onnx/0.5.0/
+The original MIT copyright and permission notice is provided in LICENSES/MIT.txt.
+
+The mono-audio trimming in speech/onnx_synthesis.py is adapted from the
+librosa extraction included in kokoro-onnx 0.5.0:
+Copyright (c) 2013--2023, librosa development team.
+Source: https://github.com/librosa/librosa/blob/894942673d55aa2206df1296b6c4c50827c7f1d6/librosa/effects.py
+The original ISC copyright and permission notice is provided in LICENSES/ISC.txt.
+
+Names and marks of third-party projects and products remain the property of
+their respective owners. The software license does not grant trademark rights.

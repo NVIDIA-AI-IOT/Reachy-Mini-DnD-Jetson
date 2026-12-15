@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# OpenShell v0.0.116. Scope comes only from the explicit endpoint bindings.
+id: reachy-missions
+display_name: Reachy simulated agent missions
+description: Credential for the mission simulator and local tool-capable model bridge.
+category: other
+inference_capable: false
+credentials:
+  - name: mission_bridge_token
+    env_vars: [MISSION_BRIDGE_TOKEN]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+endpoints: []
+binaries: []

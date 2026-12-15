@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+**
+!app.py
+!engine.py
+!hermes/
+!hermes/*.py
+!hermes/scripts/
+!hermes/scripts/*.py
+!hermes/scripts/*.sh
+!hermes/skills/
+!hermes/skills/**
+!static/
+!static/*
+!speech/
+!speech/__init__.py
+!speech/client.py
+!speech/audio.py
+!speech/connection.py
+!speech/output.py
+!speech/cues.py
+!guardrails/
+!guardrails/content.py
+!guardrails/output.py
+!guardrails/client.py
+!guardrails/probe.py
+!guardrails/observer.py
+!guardrails/check-demo-prompts.py
+!guardrails/check-policy.py
+!guardrails/Dockerfile
+
+# Retain only public notices and canonical license texts in the built image.
+!LICENSE
+!NOTICE
+!THIRD-PARTY-NOTICES.md
+!LICENSES/
+# Re-exclude its contents before selectively allowing the public license files.
+LICENSES/**
+!LICENSES/Apache-2.0.txt
+!LICENSES/MIT.txt
+!LICENSES/CC-BY-SA-4.0.txt
+!LICENSES/LicenseRef-DCO-1.1-Document.txt

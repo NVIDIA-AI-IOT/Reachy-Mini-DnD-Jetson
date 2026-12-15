@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# GPU synthesis and robot control only. The setup helper selects the Reachy SDK
+# and installs the checksum-verified Jetson ONNX Runtime GPU wheel separately.
+# Do not install kokoro-onnx or pronunciation packages in this environment.
+numpy==2.5.2
+scipy>=1.15.3,<2.0.0
+huggingface-hub

@@ -1,0 +1,90 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# OpenShell v0.0.116. Render __HOST_GATEWAY_IP__ as the managed Docker
+# network's actual gateway address before applying this policy.
+# Ordinary network access is denied unless a rule below explicitly allows it.
+version: 1
+
+filesystem_policy:
+  # The image WORKDIR must be /home/sandbox, not the read-only /app directory.
+  include_workdir: false
+  read_only:
+    - /usr
+    - /lib
+    - /etc
+    - /proc
+    - /opt/hermes
+    - /app
+    - /dev/urandom
+  read_write:
+    - /home/sandbox
+    - /app/runtime
+    - /tmp
+    - /dev/null
+    # Native Hermes Chat uses a pseudo-terminal; no physical devices are granted.
+    - /dev/pts
+
+landlock:
+  compatibility: hard_requirement
+
+process:
+  run_as_user: sandbox
+  run_as_group: sandbox
+
+network_policies:
+  dungeon_master_bridge:
+    name: dungeon-master-local-bridge
+    endpoints:
+      - host: host.openshell.internal
+        port: 8792
+        protocol: rest
+        enforcement: enforce
+        credential_binding:
+          provider: reachy-dnd-bridge
+        # An exact address, not the complete Docker subnet or all private LANs.
+        allowed_ips:
+          - "__HOST_GATEWAY_IP__/32"
+        rules:
+          - allow:
+              method: GET
+              path: /health
+          - allow:
+              method: GET
+              path: /speech/health
+          - allow:
+              method: GET
+              path: /audio
+          - allow:
+              method: GET
+              path: /audio/outputs
+          - allow:
+              method: GET
+              path: /v1/models
+          - allow:
+              method: GET
+              path: /observer/policy
+          - allow:
+              method: POST
+              path: /speech/say
+          - allow:
+              method: POST
+              path: /speech/cancel
+          - allow:
+              method: POST
+              path: /audio
+          - allow:
+              method: POST
+              path: /audio/outputs
+          - allow:
+              method: POST
+              path: /v1/chat/completions
+    binaries:
+      - path: /usr/local/bin/python3.12
+
+# No raw Reachy daemon, Nemotron port, internet, camera, or package downloads.
+# REST policy matches method/path, not arbitrary JSON body values. The trusted
+# host bridge must reject queries, validate payloads, constrain resources and
+# motions, and authenticate requests independently. The bound provider has no
+# endpoints and is not inference-capable: it supplies only the opaque bridge
+# credential placeholder. Do not add a managed inference.local route.

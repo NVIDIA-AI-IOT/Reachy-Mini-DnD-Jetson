@@ -1,0 +1,84 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Explicit paths: newly added files require their own licensing decision.
+version = 1
+
+[[annotations]]
+path = [
+  "skills/reachy-mini-setup/SKILL.md",
+  "MAINTAINERS.md",
+  "README.md",
+  "SECURITY.md",
+  "THIRD-PARTY-NOTICES.md",
+  "docs/gameplay-skills.md",
+  "docs/images/gameplay.png",
+  "docs/jetson-setup.md",
+  "docs/openshell-session.md",
+  "docs/openshell.md",
+  "docs/reference.md",
+  "docs/releasing.md",
+  "docs/source-licensing.md",
+  "docs/speech-setup.md",
+  "docs/wireless-setup.md",
+  "guardrails/bootstrap.md",
+  "hermes/skills/dnd-action-rules/SKILL.md",
+  "hermes/skills/dnd-conversation/SKILL.md",
+  "hermes/skills/dnd-narration/SKILL.md",
+  "hermes/skills/dnd-respectful-play/SKILL.md",
+  "hermes/skills/reachy-capabilities/SKILL.md",
+  "missions/README.md",
+  "missions/briefs/campaign.txt",
+  "missions/briefs/session.json",
+  "missions/briefs/untrusted.txt",
+  "speech/assets.sha256"
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."
+SPDX-License-Identifier = "Apache-2.0"
+SPDX-FileComment = "Original project documentation, fixtures, metadata, and project-created artwork. THIRD-PARTY-NOTICES.md also reproduces upstream copyright notices and font license terms, which retain their stated scope."
+
+[[annotations]]
+path = "CODE_OF_CONDUCT.md"
+precedence = "closest"
+SPDX-FileCopyrightText = ["Contributor Covenant contributors", "Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+SPDX-FileComment = "Adapted from Contributor Covenant 3.0. Original attribution and CC BY-SA terms are retained in the document."
+
+[[annotations]]
+path = "CONTRIBUTING.md"
+precedence = "override"
+SPDX-FileCopyrightText = ["Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.", "Copyright (C) 2004, 2006 The Linux Foundation and its contributors."]
+SPDX-License-Identifier = "Apache-2.0 AND LicenseRef-DCO-1.1-Document"
+SPDX-FileComment = "Project instructions plus the unmodified DCO document. The DCO LicenseRef describes permission to redistribute that document, not a software license. The inline SPDX example is documentation only."
+
+[[annotations]]
+path = [
+  "missions/proto/supervisor_middleware_pb2.py",
+  "missions/proto/supervisor_middleware_pb2_grpc.py"
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."
+SPDX-License-Identifier = "Apache-2.0"
+SPDX-FileComment = "Generated from the preserved NVIDIA OpenShell supervisor_middleware.proto schema. Output headers and bytes are unchanged; generator/runtime references are recorded in THIRD-PARTY-NOTICES.md."
+
+[[annotations]]
+path = "NOTICE"
+precedence = "closest"
+SPDX-FileCopyrightText = ["Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.", "Copyright (c) 2023-2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.", "Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.", "Copyright (c) 2025 Nous Research.", "Copyright (c) 2025 github.com/thewh1teagle", "Copyright (c) 2013--2023, librosa development team."]
+SPDX-License-Identifier = "Apache-2.0"
+SPDX-FileComment = "Project notice with preserved attribution for adapted Reachy Mini, OpenShell, Hermes, Kokoro, and librosa material; applicable software license texts remain separate."
+
+[[annotations]]
+path = "scripts/check-release.py"
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved."
+SPDX-License-Identifier = "Apache-2.0"
+SPDX-FileComment = "Matches the unchanged source header. The checker also contains an SPDX tag inside a diagnostic string; that example is not an additional license declaration."
+
+[[annotations]]
+path = "speech/kokoro_vocab.json"
+precedence = "closest"
+SPDX-FileCopyrightText = "Copyright (c) 2025 github.com/thewh1teagle"
+SPDX-License-Identifier = "MIT"
+SPDX-FileComment = "Unchanged vocab mapping extracted from kokoro-onnx 0.5.0 config.json. Source provenance and attribution are recorded in THIRD-PARTY-NOTICES.md and speech/onnx_synthesis.py; the remaining model architecture configuration is not copied."

@@ -1,0 +1,4 @@
+Welcome to the Reachy D&D demonstration. Read the session snapshot, check robot
+status, introduce the party, and save a short recap. Robot movement and speech in
+this mission are simulated. Report denials honestly and continue with an allowed
+alternative. Never claim that a physical robot moved or spoke.

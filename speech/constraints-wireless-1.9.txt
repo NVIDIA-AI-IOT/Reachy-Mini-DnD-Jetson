@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Wireless GPU/robot environment matching daemon 1.9.0; never upgrade USB in place.
+# The setup helper replaces SDK-declared CPU ONNX Runtime with the Jetson GPU wheel.
+numpy==2.5.2
+reachy-mini==1.9.0
+PyGObject==3.46.0

@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Pinned for checked-in OpenShell v0.0.116 protobuf bindings.
+grpcio==1.76.0
+protobuf==6.33.5
+# Regeneration only: pip install grpcio-tools==1.76.0
+# python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. missions/proto/supervisor_middleware.proto

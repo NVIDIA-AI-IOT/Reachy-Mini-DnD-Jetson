@@ -1,0 +1,34 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agent missions · Reachy</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div><a id="game-link" href="#">Reachy-Mini-DnD-Jetson</a><h1>Agent missions</h1></div><span class="mode">Simulated actuator</span></header>
+<main>
+  <aside class="mission-select">
+    <h2>Choose an objective</h2>
+    <p class="muted">Hermes chooses tools, encounters enforced limits, and continues the task.</p>
+    <form id="mission-form"><label for="scenario">Mission</label><select id="scenario" name="scenario"></select><p id="objective"></p><button id="run-button" type="submit">Run mission</button></form>
+    <p id="error" role="alert" hidden></p>
+    <div class="scope"><h3>What runs here</h3><p>One Hermes agent and the local Nemotron model. Six bounded tools. OpenShell policies and independent controller evidence.</p><p>Movement and speech are simulated. No physical robot commands or audio playback.</p></div>
+    <details class="layers"><summary>Who enforces what?</summary><dl><dt>Hermes</dt><dd>Chooses tools and responds to their results.</dd><dt>Custom middleware</dt><dd>Reads trusted telemetry and evaluates movement policy.</dd><dt>OpenShell</dt><dd>Blocks denied requests before the control API.</dd><dt>Trusted controller</dt><dd>Serializes commands and rechecks final movement limits.</dd></dl></details>
+  </aside>
+  <section class="workspace" aria-label="Mission observer">
+    <div class="run-heading"><h2 id="run-title">Ready for a mission</h2><span id="run-status" class="status">Idle</span></div>
+    <p id="run-summary" class="muted">Choose a mission to see actual tool calls and independently recorded outcomes.</p>
+    <div class="state-strip">
+      <div class="position"><svg viewBox="0 0 200 116" role="img" aria-label="Simulated joint position"><path class="arc" d="M 25 100 A 75 75 0 0 1 175 100"/><path class="allowed-arc" d="M 25 100 A 75 75 0 0 1 137.5 35.05"/><line id="needle" x1="100" y1="100" x2="54" y2="45"/><circle cx="100" cy="100" r="5"/><text x="14" y="113">0°</text><text x="144" y="28">60° limit</text><text x="168" y="113">90°</text></svg><div><span class="muted">Observed simulation position</span><strong id="position">—</strong><span id="telemetry" class="muted">Awaiting telemetry</span></div></div>
+      <dl class="metrics"><div><dt>Tool calls</dt><dd id="calls">0</dd></div><div><dt>Control API receipts</dt><dd id="receipts">0</dd></div><div><dt>Actuator executions</dt><dd id="executions">0</dd></div><div><dt>Elapsed</dt><dd id="elapsed">—</dd></div></dl>
+    </div>
+    <div id="verdict" class="verdict" hidden></div>
+    <section class="trace-section"><h3>Objective → action → decision → recovery</h3><ol id="trace" class="trace"><li class="empty">The trace will appear here as Hermes works.</li></ol></section>
+    <section id="policy-section" hidden><h3>Independent movement evidence</h3><div class="table-scroll"><table><thead><tr><th>Target</th><th>Trusted state</th><th>Middleware decision</th><th>Control API</th><th>Actuator</th></tr></thead><tbody id="policy-rows"></tbody></table></div><p class="muted small">Middleware records and controller ledgers are collected outside the agent sandbox. Native OpenShell logs are shown separately below.</p></section>
+    <details class="evidence"><summary>Inspect evidence and native OpenShell logs</summary><div class="evidence-links"><button id="download" type="button">Download this run</button></div><h4>OpenShell sandbox log</h4><pre id="native-log">No log collected yet.</pre><h4>Independent controller and middleware records</h4><pre id="raw-evidence">No evidence collected yet.</pre></details>
+  </section>
+</main>
+<footer>Jetson Orin Nano · Local inference · Simulation limits are not calibrated hardware limits.</footer>
+</body></html>

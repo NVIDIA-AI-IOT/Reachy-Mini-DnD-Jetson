@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Separate CPU pronunciation process; never install these in the GPU environment.
+phonemizer-fork==3.3.2
+espeakng-loader==0.2.4

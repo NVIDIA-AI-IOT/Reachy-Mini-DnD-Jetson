@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Local gameplay, logs, captures, and diagnostics
+/runtime/
+
+# Python environments and generated caches
+__pycache__/
+*.py[cod]
+.venv/
+.venv-speech*/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.codex/
+# Local agent configuration; shared setup guidance lives in skills/.
+/.agents/
+
+# External model, speech, and recording assets
+models/
+voices/
+*.gguf
+*.onnx
+*.safetensors
+*.wav
+*.mp3
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/

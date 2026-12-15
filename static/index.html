@@ -1,0 +1,152 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<html lang="en">
+<head>
+  <link rel="icon" href="data:,">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122019">
+  <title>Reachy-Mini-DnD-Jetson</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/adventure-map.css">
+  <link rel="stylesheet" href="/observer.css">
+  <script src="/adventure-map.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/observer.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="story-panel" aria-label="Adventure">
+      <header class="toolbar">
+        <h1 class="game-title"><span>Reachy-Mini-DnD</span><span class="game-title-partners">-Jetson</span></h1>
+        <div class="toolbar-meta">
+        <div class="toolbar-party">
+          <div id="engine-status" class="engine-status" role="status" title="Connecting"><span class="status-dot" aria-hidden="true"></span><span id="engine-label" class="sr-only">Connecting</span></div>
+          <details class="party-setup" id="party-setup">
+            <summary>Players <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+            <div class="setup-popover">
+              <div id="party-roster" class="party-roster" aria-label="Current players"></div>
+              <label class="field-label" for="player-count">Players<select id="player-count"><option value="1">1 player</option><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option></select></label>
+              <div id="name-fields" class="name-fields"></div>
+              <div class="party-time">Time played <span id="elapsed" class="elapsed" aria-label="Adventure elapsed time">0:00</span></div>
+              <button id="new-adventure" class="primary-button setup-submit" type="button">Start adventure</button>
+            </div>
+          </details>
+        </div>
+          <span id="stage-label" class="stage-label" aria-label="Adventure step" title="Adventure step" hidden></span>
+        </div>
+        <button id="reset-top" class="reset-top" type="button"><span aria-hidden="true">↻</span> New Adventure</button>
+      </header>
+
+      <div id="adventure-map" class="adventure-map" aria-label="Adventure map"></div>
+
+      <div class="game-body">
+        <div class="conversation-pane">
+      <div id="chat-feed" class="chat-feed" role="log" aria-label="Adventure conversation" aria-live="polite" aria-relevant="additions text"><div class="empty-feed">Starting your adventure…</div></div>
+      <div id="waiting" class="waiting" role="status" hidden><span class="thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="waiting-text">Dungeon Master is replying…</span></div>
+      <div id="error-panel" class="error-panel" role="alert" hidden><span id="error-text"></span><button id="retry-button" class="text-button" type="button">Reconnect</button></div>
+
+      <section id="action-area" class="action-area" aria-labelledby="action-heading">
+        <div class="action-heading-row"><div class="action-turn"><h2 id="action-heading" aria-live="polite">Your move</h2><p id="round-progress" class="round-progress" hidden></p></div><label class="acting-as" hidden><span id="acting-label">Playing as</span> <select id="active-player" aria-label="Player taking this action"></select></label></div>
+        <p id="party-rule" class="party-rule" hidden>Each hero starts with 3 HP and follows their own path. Take turns: success moves only your hero; a setback costs you 1 HP and you stay. Recover the treasure in the fewest rolls to win. At 0 HP, your hero retreats.</p>
+        <div id="hero-choices" class="hero-choices" hidden></div>
+        <p id="hero-selection-note" class="hero-selection-note" hidden></p>
+        <div id="choices" class="choices" aria-label="Suggested actions"></div>
+        <div id="pending-check" class="pending-check" hidden>
+          <div class="check-copy"><strong id="check-label"></strong><span id="check-detail"></span></div>
+          <button id="roll-check-button" type="button" class="primary-button">Roll D20</button>
+        </div>
+        <form id="action-form" class="action-form">
+          <label for="action-text" class="sr-only">Ask the Dungeon Master, or describe your action</label>
+          <div class="composer"><textarea id="action-text" rows="1" maxlength="280" placeholder="Ask the Dungeon Master, or describe your action…" aria-describedby="composer-hint"></textarea><button id="send-button" class="send-button" type="submit" aria-label="Send message"><span aria-hidden="true">↑</span></button></div>
+          <span id="composer-hint" class="sr-only">Enter to send. Shift and Enter for a new line. When a check is ready, type “roll dice” or choose Roll D20.</span>
+        </form>
+      </section>
+      <div id="ending" class="ending" hidden><div class="ending-results"><strong id="ending-title">Adventure complete</strong><p id="ending-note" class="ending-note"></p><ol id="standings" class="standings" aria-label="Final standings"></ol></div><button id="play-again" type="button" class="primary-button">Play again <span aria-hidden="true">↻</span></button></div>
+        </div>
+      <section id="dice-tray" class="dice-tray" aria-label="Dice roll">
+        <div class="dice-status" aria-label="Heroes and health">
+          <div id="hero-status" class="hero-status" aria-label="Active hero" hidden>
+            <span id="hero-class" class="hero-class"></span>
+            <span id="spell-status" class="spell-status" hidden></span>
+          </div>
+          <div id="hero-roster" class="hero-roster" role="list" aria-label="Each player’s health" hidden></div>
+          <div id="party-health" class="health" hidden title="This hero’s hit points"><span class="health-icon" aria-hidden="true">♡</span><span id="hp-value">HP — / —</span><div id="hp-meter" class="hp-track" role="progressbar" aria-label="Active hero hit points" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3"><span id="hp-fill"></span></div></div>
+        </div>
+        <div class="dice-display"><canvas id="dice-canvas" width="360" height="300" aria-hidden="true"></canvas><button id="dice-roll-button" class="dice-roll-button" type="button" aria-label="Roll the big D20" hidden disabled></button><strong id="die-number" class="sr-only" role="status" aria-live="polite">Not rolled</strong></div>
+        <div class="roll-copy"><div id="roll-result" class="roll-result">Your adventure awaits</div><p id="roll-consequence" class="roll-consequence" hidden></p><p id="dice-hint" class="dice-hint" hidden>Click the die or type “roll dice”</p><details id="roll-breakdown" class="roll-breakdown" hidden><summary>Roll details</summary><p id="roll-detail" class="roll-detail"></p></details></div>
+      </section>
+      <aside class="runtime-credit" aria-label="Local AI runtime">
+        <span id="runtime-agent">Hermes Agent</span>
+        <span id="runtime-model">Connecting to model…</span>
+        <span>Running on Jetson Orin Nano</span>
+        <details id="volume-control" class="volume-control">
+          <summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span>Sound</span><output id="volume-value" for="reachy-volume">—</output><svg class="volume-chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg></summary>
+          <div class="volume-panel">
+            <div id="speaker-controls" class="speaker-controls">
+              <div class="speaker-heading"><label for="speaker-output">Speaker</label><button id="speaker-refresh" type="button" class="speaker-refresh" disabled>Refresh speakers</button></div>
+              <select id="speaker-output" aria-describedby="speaker-hint speaker-empty volume-message" disabled><option value="reachy">Reachy Mini</option></select>
+              <p id="speaker-empty" class="sound-hint" hidden>Connect a USB speaker to the Jetson, then refresh speakers.</p>
+            </div>
+            <label for="reachy-volume" class="volume-label">Volume</label>
+            <input id="reachy-volume" type="range" min="0" max="100" step="1" value="0" aria-describedby="volume-message" disabled>
+            <div class="volume-scale" aria-hidden="true"><span>Quiet</span><span>Loud</span></div>
+            <p id="speaker-hint" class="sound-hint">Speaker changes apply to the next reply.</p>
+            <p id="volume-message" class="volume-message" role="status" hidden></p>
+          </div>
+        </details>
+        <p id="speech-status" class="volume-message" role="status" hidden></p>
+      </aside>
+
+      </div>
+    </section>
+  </main>
+  <button id="observer-open" class="observer-open" type="button" aria-haspopup="dialog" aria-controls="observer-drawer">Hermes + OpenShell</button>
+  <dialog id="observer-drawer" class="observer-drawer" aria-labelledby="observer-title">
+    <header class="observer-header">
+      <div><h2 id="observer-title">Behind the adventure</h2><p>Hermes + OpenShell <span id="observer-mode">· Local agent</span></p></div>
+      <a id="observer-native-link" class="observer-button observer-native-link" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>Open Hermes in new tab</a>
+      <button id="observer-refresh" class="observer-button" type="button">Refresh</button>
+      <button id="observer-close" class="observer-button observer-close" type="button" aria-label="Close behind the adventure">×</button>
+    </header>
+    <div class="observer-tabs" role="tablist" aria-label="Behind the adventure views">
+      <button id="observer-policy-tab" role="tab" aria-selected="true" aria-controls="observer-policy" type="button">OpenShell policy</button>
+      <button id="observer-hermes-tab" role="tab" aria-selected="false" aria-controls="observer-dashboard" tabindex="-1" type="button">Hermes history</button>
+    </div>
+    <section id="observer-policy" class="observer-policy" role="tabpanel" aria-labelledby="observer-policy-tab">
+      <div class="observer-policy-content">
+        <div class="policy-heading"><h3>Agent access</h3><span id="observer-policy-status" class="policy-status">Checking…</span></div>
+        <p id="observer-policy-message" class="observer-policy-message" role="status">Reading the active policy…</p>
+        <p id="policy-unverified" class="policy-notice" hidden></p>
+        <div id="policy-configured" hidden>
+          <p class="policy-muted policy-intro">Allowed through the local bridge:</p>
+          <ul id="policy-capabilities" class="policy-capabilities"></ul>
+          <p class="policy-muted">Other network requests are blocked by default.</p>
+          <details id="policy-details" class="policy-evidence"><summary>Policy details</summary><p id="policy-fingerprint" class="policy-muted"></p><pre id="policy-rules" aria-label="Sanitized active OpenShell policy"></pre></details>
+        </div>
+        <div class="policy-check">
+          <button id="policy-probe" class="observer-button" type="button" disabled>Test a blocked request</button>
+          <span class="policy-muted">Read-only test. No robot movement.</span>
+          <div id="policy-probe-result" class="policy-probe-result" role="status" hidden></div>
+        </div>
+        <section class="policy-activity" aria-labelledby="policy-activity-heading">
+          <div class="policy-section-heading"><h4 id="policy-activity-heading">Recent requests</h4><span id="policy-window" class="policy-muted"></span></div>
+          <p id="policy-events-empty" class="policy-muted">No requests loaded yet.</p>
+          <ol id="policy-events" class="policy-events" aria-label="Recent OpenShell enforcement decisions"></ol>
+          <p id="policy-routine" class="policy-muted"></p>
+        </section>
+        <details id="policy-raw" class="policy-evidence"><summary>Request log</summary><p class="policy-muted">Allowed means permission to proceed, not task completion.</p><pre id="observer-policy-lines" aria-label="Recent OpenShell policy logs" hidden></pre></details>
+        <p id="observer-policy-time" class="observer-policy-time" hidden></p>
+      </div>
+    </section>
+    <div id="observer-dashboard" class="observer-dashboard" role="tabpanel" aria-labelledby="observer-hermes-tab" hidden>
+      <p id="observer-hermes-message" class="observer-message" role="status">Loading Hermes…</p>
+      <iframe id="observer-hermes-frame" title="Original Hermes dashboard — game sessions" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups" referrerpolicy="no-referrer" hidden></iframe>
+    </div>
+  </dialog>
+</body>
+</html>

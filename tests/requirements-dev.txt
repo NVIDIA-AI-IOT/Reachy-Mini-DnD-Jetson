@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Backend tests only. Install in a separate environment from Jetson speech.
+numpy==1.26.4
+jsonschema==4.23.0
+
+# Exercise the actual supervisor gRPC protocol in backend tests.
+-r ../missions/requirements-middleware.txt

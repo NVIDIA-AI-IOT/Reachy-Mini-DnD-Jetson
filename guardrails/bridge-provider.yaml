@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# OpenShell v0.0.116 custom provider profile. No credentials belong in this file.
+# Endpoint access is granted only by the explicitly bound sandbox policy.
+id: reachy-dnd-bridge
+display_name: Reachy Dungeon Master bridge
+description: Local bridge credential; endpoint scope comes from sandbox policy.
+category: other
+inference_capable: false
+credentials:
+  - name: bridge_token
+    env_vars: [DND_BRIDGE_TOKEN]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+endpoints: []
+binaries: []
