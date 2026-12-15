@@ -20,7 +20,7 @@ from http.server import ThreadingHTTPServer
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from missions.dashboard import MissionManager, make_handler
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 
 def main():
@@ -54,7 +54,7 @@ def main():
                 assert page.locator('.mode').inner_text()=='Simulated actuator'
                 checks.append('simulation scope remains visible')
                 page.get_by_role('button',name='Run mission',exact=True).click()
-                page.wait_for_function("document.getElementById('run-status').textContent === 'incomplete'")
+                expect(page.locator('#run-status')).to_have_text('incomplete', timeout=30_000)
                 assert page.locator('#trace li').count()==4
                 assert page.locator('#run-status').inner_text()!='Mission verified'
                 checks.append('model claim without independent evidence is not verified')
