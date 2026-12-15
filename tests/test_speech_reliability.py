@@ -17,6 +17,21 @@ from speech.client import Speech
 from speech.scripts.worker import Commands, play
 
 
+def fake_tts():
+    phonemizer = SimpleNamespace(audit=lambda *, cancelled: {'role': 'phonemizer'})
+    return SimpleNamespace(voices=['bm_george'], phonemizer=phonemizer), 'CPUExecutionProvider'
+
+
+def single_reply_commands():
+    commands = Commands()
+    commands.accept({'cmd': 'cancel', 'session_id': 'game'})
+    commands.accept({'cmd': 'say', 'session_id': 'game', 'text': 'Welcome.'})
+    # No input thread is running. A failed reply must not wait forever for another job.
+    commands.jobs.get = MagicMock(side_effect=[
+        commands.jobs.get_nowait(), AssertionError('Worker requested a second reply before stopping')])
+    return commands
+
+
 @contextmanager
 def fake_speech(start_writer=False, process=None):
     process = process or MagicMock()
